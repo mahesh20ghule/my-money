@@ -1,0 +1,7 @@
+Third-party files used only when exporting (all free/open source):
+- xlsx-populate 1.21.0 — MIT
+- jspdf 2.5.2 — MIT
+- jspdf-autotable 3.8.4 — MIT
+- @zip.js/zip.js 2.7.57 — BSD-3-Clause
+- @neslinesli93/qpdf-wasm 0.3.1 — ISC
+- DejaVu Sans font (subset) — Bitstream Vera / DejaVu license (free)

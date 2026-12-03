@@ -1,0 +1,11 @@
+// Cloudflare deploy settings. Copy this file to wrangler.jsonc (it is in .gitignore) and pick a name.
+// Then, from this folder:  npx wrangler deploy      (Windows PowerShell: npx.cmd wrangler deploy)
+{
+  "name": "<your-worker-name>",
+  "compatibility_date": "2026-06-01",
+  // No public preview links for this private app
+  "preview_urls": false,
+  "assets": {
+    "directory": "./public"
+  }
+}
