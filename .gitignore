@@ -1,0 +1,10 @@
+# Your own values: never commit these
+public/config.js
+wrangler.jsonc
+
+# Old version kept only on this computer
+backup/
+
+# Tools
+.wrangler/
+node_modules/
