@@ -1,7 +1,7 @@
 /* My Money service worker.
    Only the app's own files are cached (so it opens fast and installs as an app).
    Google sign-in and your Google Sheet data are NEVER cached: those requests go straight to the network. */
-const CACHE = 'my-money-v2.6.2';
+const CACHE = 'my-money-v2.6.3';
 const SHELL = ['/', '/config.js', '/app.js', '/app.css', '/theme.js', '/manifest.webmanifest', '/icon.svg', '/icon-192.png', '/icon-512.png', '/icon-maskable-512.png'];
 
 self.addEventListener('install', e => {

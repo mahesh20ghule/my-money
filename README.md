@@ -109,6 +109,23 @@ Settings → Download your data. Each export asks for a password first (any pass
 
 Files are built on the device; libraries in `public/vendor` load only when exporting (see `vendor/LICENSES.txt`).
 
+## Tests
+
+`tests/` holds an automated UI test suite: 616 cases covering sign-in and lock, every screen, every form and its
+validation, loans, search, reports, settings, downloads, the saved copy, fingerprint sign-in, layout from 320px phones
+to laptops, theme contrast, accessibility, security and messy sheet data. It runs the real app in Chromium against a fake
+Google (`tests/mock_google.py`), so it needs no Google account, no internet and no `config.js`.
+
+```
+pip install playwright
+python -m playwright install chromium
+python tests/run_tests.py                  # everything (about 4 minutes)
+python tests/run_tests.py --only LOAN,REP  # just some areas, by ID prefix
+```
+
+Results go to `tests/out/results.csv` (one row per case: ID, area, test, expected, result), with a screenshot of each
+failure. Add a case with the `@case(id, area, title, expected)` decorator in one of the `tests/cases_*.py` files.
+
 ## Security
 
 - Google OAuth app in Testing mode: only listed test users can sign in. `drive.file` scope: the app sees only files it created or opened.

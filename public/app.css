@@ -653,3 +653,24 @@ body.veiled .veil { display: grid; }
   .tabs button { font-size: 11px; }
   .tabs button .ic { width: 44px; padding: 4px 11px; }
 }
+/* v2.6.3: six tabs must fit 320px phones (flex items otherwise refuse to shrink below their content) */
+.tabs button { min-width: 0; }
+@media (max-width: 340px) {
+  .tabs { padding-left: 0; padding-right: 0; }
+  .tabs button { font-size: 10.5px; letter-spacing: -.1px; }
+  .tabs button .ic { width: 38px; padding: 4px 8px; }
+}
+/* v2.6.3: segmented buttons may shrink; the 5-way type switch wraps to 2 rows on very small phones */
+.seg { grid-auto-columns: minmax(0, 1fr); }
+.seg button { min-width: 0; padding: 0 6px; }
+@media (max-width: 360px) {
+  .sheet .seg { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+/* v2.6.3: quick-add row fits 320px phones */
+.quick { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.quick-btn { min-width: 0; }
+@media (max-width: 360px) {
+  .quick { gap: 2px; }
+  .quick-ic { width: 46px; height: 46px; border-radius: 16px; }
+  .quick-btn { font-size: 11px; }
+}

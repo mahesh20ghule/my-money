@@ -18,7 +18,7 @@ const CONFIG = {
   SCOPES: 'openid email https://www.googleapis.com/auth/drive.file',
   LOCK_IDLE_MIN: 5,      // default auto-lock after inactivity (changeable in Settings, per device)
   LOCK_HIDDEN_SEC: 60,   // lock if the app stays in the background longer than this
-  VERSION: '2.6.2',
+  VERSION: '2.6.3',
 };
 
 const SHEETS = 'https://sheets.googleapis.com/v4/spreadsheets';
@@ -964,7 +964,7 @@ function yearTable() {
     <select data-ch="pickYear" aria-label="Year">${years.map(x => `<option ${x === y ? 'selected' : ''}>${x}</option>`).join('')}</select></div>
   <div class="tw"><table>
     <thead><tr><th>Month</th><th>Income</th><th>Spent</th><th>Saved</th></tr></thead>
-    <tbody>${rows.map(r => `<tr class="${r.m === S.month ? 'sel' : ''}" data-act="setMonth" data-m="${r.m}"><td>${h(monthName(r.m, true))}</td><td>${h(money(r.inc))}</td><td>${h(money(r.sp))}</td><td>${h(money(r.sv))}</td></tr>`).join('')}</tbody>
+    <tbody>${rows.map(r => `<tr class="${r.m === S.month ? 'sel' : ''}" data-act="setMonth" data-m="${r.m}" tabindex="0"><td>${h(monthName(r.m, true))}</td><td>${h(money(r.inc))}</td><td>${h(money(r.sp))}</td><td>${h(money(r.sv))}</td></tr>`).join('')}</tbody>
     <tfoot><tr><th>Total</th><th>${h(money(sum(rows, r => r.inc)))}</th><th>${h(money(sum(rows, r => r.sp)))}</th><th>${h(money(sum(rows, r => r.sv)))}</th></tr></tfoot>
   </table></div>
   <p class="hint">Savings without a date count in your total but not in this table.</p>`;
@@ -1263,7 +1263,7 @@ function rankTable() {
   const shown = S.f.rankAll ? rows : rows.slice(0, 6);
   return `<section class="card span2"><h2 class="card-title">Months ranked by spending <small>most first</small></h2>
     <div class="tw"><table class="rank"><thead><tr><th>Month</th><th>Spent</th><th class="wide-only">Income</th><th>Left</th></tr></thead>
-    <tbody>${shown.map((x, i) => `<tr class="${x.m === S.month && S.rp.mode === 'month' ? 'sel' : ''}" data-act="rpMonth" data-m="${x.m}">
+    <tbody>${shown.map((x, i) => `<tr class="${x.m === S.month && S.rp.mode === 'month' ? 'sel' : ''}" data-act="rpMonth" data-m="${x.m}" tabindex="0">
       <td><span class="rank-n">${rows.indexOf(x) + 1}</span>${h(monthName(x.m, true))} ${x.m.slice(0, 4)}${i === 0 ? '<span class="badge most">Most</span>' : ''}${x.m === least ? '<span class="badge least">Least</span>' : ''}${x.m === thisMonth() ? ' <small>so far</small>' : ''}</td>
       <td>${h(money(x.sp))}</td><td class="wide-only">${h(money(x.inc))}</td><td class="${x.left >= 0 ? 'c-in' : 'c-out'}">${h(money(x.left))}</td></tr>`).join('')}</tbody></table></div>
     ${rows.length > 6 ? `<div class="more"><button class="btn sm" data-act="rankAll">${S.f.rankAll ? 'Show top 6' : `Show all ${rows.length} months`}</button></div>` : ''}
