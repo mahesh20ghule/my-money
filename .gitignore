@@ -8,3 +8,7 @@ backup/
 # Tools
 .wrangler/
 node_modules/
+
+# Test run output
+tests/out/
+__pycache__/
